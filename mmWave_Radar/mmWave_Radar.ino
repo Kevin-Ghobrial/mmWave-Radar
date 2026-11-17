@@ -91,6 +91,15 @@ uint32_t badFrames = 0;
 uint32_t bytesAtLastHealth = 0;
 uint32_t framesAtLastHealth = 0;
 
+// On-demand raw UART capture to diagnose unexpected bytes and framing.
+// Type 'x' in Serial Monitor, then move in front of the radar.
+// Exactly 180 bytes are buffered and printed once.
+constexpr uint16_t RAW_CAPTURE_SIZE = 180;
+uint8_t rawCapture[RAW_CAPTURE_SIZE] = {};
+uint16_t rawCaptureCount = 0;
+bool rawCaptureArmed = false;
+bool rawCaptureReady = false;
+
 // -------------------------- Radar configuration -----------------------
 // RD-03D direct mode-selection command from Ai-Thinker's RD-03D quickstart.
 // Note: the RD-03 (without "D") configuration protocol is DIFFERENT.
@@ -408,8 +417,16 @@ void handleHostCommands() {
       Serial.print("NEW proximity ENTER threshold: ");
       Serial.print(proximityEnterM, 2);
       Serial.println(" m");
+    } else if (c == 'x' || c == 'X') {
+      if (rawCaptureArmed || rawCaptureReady) {
+        Serial.println("Raw capture already in progress.");
+      } else {
+        rawCaptureCount = 0;
+        rawCaptureArmed = true;
+        Serial.println("RAW CAPTURE ARMED: collecting next 180 radar UART bytes...");
+      }
     } else if (c == 'h' || c == 'H' || c == '?') {
-      Serial.println("Commands: '+' increase alert radius; '-' decrease radius; 'h' help");
+      Serial.println("Commands: +/- adjust radius; x capture 180 raw UART bytes; h help");
     }
   }
 }
@@ -442,10 +459,35 @@ void loop() {
     const uint8_t b = (uint8_t)radar.read();
     ++processed;
     ++totalBytes;
+    if (rawCaptureArmed) {
+      rawCapture[rawCaptureCount++] = b;
+      if (rawCaptureCount >= RAW_CAPTURE_SIZE) {
+        rawCaptureArmed = false;
+        rawCaptureReady = true;
+      }
+    }
     parseByte(b, millis());
   }
 
   handleHostCommands();
+
+  // Print after capture, never per UART byte. May start mid-frame.
+  if (rawCaptureReady) {
+    rawCaptureReady = false;
+    Serial.println("\n=== RAW RD-03D UART (180 bytes; hex) ===");
+    for (uint16_t i = 0; i < RAW_CAPTURE_SIZE; ++i) {
+      if (i % 16 == 0) {
+        if (i != 0) Serial.println();
+        Serial.print(i);
+        Serial.print(": ");
+      }
+      if (rawCapture[i] < 0x10) Serial.print('0');
+      Serial.print(rawCapture[i], HEX);
+      Serial.print(' ');
+    }
+    Serial.println("\n=== END RAW UART CAPTURE ===");
+  }
+
   const uint32_t now = millis();
 
   if (everReceivedFrame && !radarStale &&
