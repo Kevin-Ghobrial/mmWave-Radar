@@ -91,9 +91,9 @@ uint32_t badFrames = 0;
 uint32_t bytesAtLastHealth = 0;
 uint32_t framesAtLastHealth = 0;
 
-// On-demand raw UART capture to diagnose unexpected bytes and framing.
-// Type 'x' in Serial Monitor, then move in front of the radar.
-// Exactly 180 bytes are buffered and printed once.
+// One-shot raw UART capture to diagnose unexpected bytes and framing.
+// Automatically captures the first 180 bytes after boot.
+// Type 'x' in Serial Monitor to trigger another capture.
 constexpr uint16_t RAW_CAPTURE_SIZE = 180;
 uint8_t rawCapture[RAW_CAPTURE_SIZE] = {};
 uint16_t rawCaptureCount = 0;
@@ -446,9 +446,16 @@ void setup() {
   delay(100);
   while (radar.available() > 0) radar.read(); // Discard startup bytes
 
+  // Arm capture after draining startup response bytes.
+  // It completes on the next 180 incoming radar bytes, even if intermittent.
+  rawCaptureCount = 0;
+  rawCaptureReady = false;
+  rawCaptureArmed = true;
+
   Serial.println("UART online. Waiting for tracking packets...");
+  Serial.println("AUTO RAW CAPTURE ARMED: next 180 radar bytes will print as hex");
   Serial.println("LED ON = confirmed near target; OFF = no confirmed near target / unknown");
-  Serial.println("Serial Monitor: 115200 baud; type '+' or '-' to change alert radius");
+  Serial.println("Serial Monitor: 115200 baud; '+'/'-' alert radius; 'x' another hex capture");
 }
 
 // ---------------------------- Arduino loop ----------------------------
