@@ -20,7 +20,8 @@ The status LED uses **GPIO2** (if supported by your board). Aim the gold antenna
 - `+` — increase proximity alert distance by 0.25 meters
 - `-` — decrease proximity alert distance by 0.25 meters
 - `h` — show available commands
-- `x` — capture the next 180 raw radar UART bytes as hexadecimal in Serial Monitor (one time)
+- The sketch **automatically captures the first 180 radar UART bytes after boot** and prints them as hexadecimal in Serial Monitor
+- `x` — capture another 180 raw radar UART bytes as hexadecimal (one time)
 
 ## Features
 
