@@ -46,13 +46,16 @@ The status LED uses **GPIO2** (if supported by your board). Aim the gold antenna
 - [RD-03D Python parser](https://github.com/TimSchimansky/RD-03D-Radar)
 - [Cardputer radar tracker](https://github.com/EzP41NB0W/Cardputer-Adv-People-and-Various-Beast-Detector)
 
-## Continuous raw UART diagnostic logger
+## Raw UART diagnostic logger (115200 baud)
 
-For communication debugging, use **[diagnostics/RD03D_Raw_UART_Logger/RD03D_Raw_UART_Logger.ino](diagnostics/RD03D_Raw_UART_Logger/RD03D_Raw_UART_Logger.ino)** instead of the main sketch. It does not decode or filter target frames; it records every byte seen by ESP32's radar UART as hexadecimal. This is the module's processed UART data, **not** the radar's raw RF/IQ data.
+For communication debugging, use **[diagnostics/RD03D_Raw_UART_Logger/RD03D_Raw_UART_Logger.ino](diagnostics/RD03D_Raw_UART_Logger/RD03D_Raw_UART_Logger.ino)** instead of the main sketch.
 
-1. Open the diagnostic sketch in Arduino IDE and upload it to the ESP32 with the **same wiring**.
-2. Set Serial Monitor to **921600 baud** (the radar UART remains **256000 baud**).
-3. Record approximately **60 seconds**, including periods of movement and stillness, then save the whole Serial Monitor output and share it for offline analysis.
-4. Re-upload the **[main sketch](mmWave_Radar/mmWave_Radar.ino)** to return to normal tracking and proximity alerts (monitor baud **115200**).
+This diagnostic uses **115200 baud for Serial Monitor** (same as the main sketch), while the sensor UART remains **256000 baud**. It reports live `HEALTH` counts and `LONG_GAP_MS` events, and captures bounded, consecutive windows of **2048 raw UART bytes** for inspection. Unlike the earlier full-speed version, it **does not** print every UART byte continuously: at 115200 baud, continuous hexadecimal output could overflow the serial connection.
 
-Diagnostic output includes ordered `RAW ... hex=` byte chunks, `HEALTH` lines with per-interval traffic, and `LONG_GAP` messages for gaps of more than a second with no bytes at the ESP32 receive UART. Because timestamps are assigned when code reads buffered bytes, they are approximate and can lag actual wire arrival when the CPU is busy.
+1. Open and upload the diagnostic sketch using your normal ESP32 board and wiring.
+2. Open Serial Monitor at **115200 baud** and reset the ESP32 if necessary to see the startup banner.
+3. The first **2048 bytes after boot** are captured automatically. When the full `BEGIN RAW UART CAPTURE ... END RAW UART CAPTURE` block prints, save it.
+4. Type `x` and click Send for another sample while someone moves in front of the sensor; wait for the capture block to finish.
+5. Record `HEALTH` output for about one minute too, and send it for analysis. Re-upload the main sketch to return to normal tracking.
+
+The recorded data is the RD-03D's processed UART bytes, **not** raw radar RF/IQ samples. Timestamps indicate when the ESP32 reads bytes, not precisely when they arrived at the GPIO.
