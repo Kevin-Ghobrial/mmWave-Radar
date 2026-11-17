@@ -45,3 +45,14 @@ The status LED uses **GPIO2** (if supported by your board). Aim the gold antenna
 
 - [RD-03D Python parser](https://github.com/TimSchimansky/RD-03D-Radar)
 - [Cardputer radar tracker](https://github.com/EzP41NB0W/Cardputer-Adv-People-and-Various-Beast-Detector)
+
+## Continuous raw UART diagnostic logger
+
+For communication debugging, use **[diagnostics/RD03D_Raw_UART_Logger/RD03D_Raw_UART_Logger.ino](diagnostics/RD03D_Raw_UART_Logger/RD03D_Raw_UART_Logger.ino)** instead of the main sketch. It does not decode or filter target frames; it records every byte seen by ESP32's radar UART as hexadecimal. This is the module's processed UART data, **not** the radar's raw RF/IQ data.
+
+1. Open the diagnostic sketch in Arduino IDE and upload it to the ESP32 with the **same wiring**.
+2. Set Serial Monitor to **921600 baud** (the radar UART remains **256000 baud**).
+3. Record approximately **60 seconds**, including periods of movement and stillness, then save the whole Serial Monitor output and share it for offline analysis.
+4. Re-upload the **[main sketch](mmWave_Radar/mmWave_Radar.ino)** to return to normal tracking and proximity alerts (monitor baud **115200**).
+
+Diagnostic output includes ordered `RAW ... hex=` byte chunks, `HEALTH` lines with per-interval traffic, and `LONG_GAP` messages for gaps of more than a second with no bytes at the ESP32 receive UART. Because timestamps are assigned when code reads buffered bytes, they are approximate and can lag actual wire arrival when the CPU is busy.
