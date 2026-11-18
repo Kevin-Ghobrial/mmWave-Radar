@@ -11,7 +11,7 @@ static TrackedTarget target(float x,float y,float vx,float vy) {
 int main() {
   CollisionPredictor p;
   auto headOn=p.evaluate(target(0,2,0,-2));
-  assert(headOn.valid && headOn.risk==CollisionRisk::HIGH);
+  assert(headOn.valid && headOn.risk==CollisionRisk::HIGH_RISK);
   assert(fabsf(headOn.timeToClosestApproachS-1)<0.001f);
   assert(headOn.direction==ThreatDirection::FRONT);
 
