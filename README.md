@@ -1,61 +1,74 @@
-# mmWave Radar — Spatial Awareness Prototype
+# mmWave Radar — Neck-Warmer Collision-Awareness Prototype
 
-Arduino ESP32 project with an Ai-Thinker RD-03D V2 radar for multi-target position tracking, experimental X/Y velocity estimation, and proximity alerts.
+Arduino ESP32 project using the Ai-Thinker RD-03D V2. The current development stage separates radar packet decoding, target tracking, collision prediction, and haptic decision proposals.
 
-## Arduino sketch
+> Experimental research prototype only. It is not a certified collision-prevention device and must not be relied on for personal safety.
 
-Open **[mmWave_Radar/mmWave_Radar.ino](mmWave_Radar/mmWave_Radar.ino)** in Arduino IDE, select your ESP32 board, upload, and open Serial Monitor at **115200 baud**. The radar UART runs at **256000 baud**.
+## Current architecture
+
+- `RadarProtocol.{h,cpp}`: RD-03D UART framing and three-target decoding.
+- `TargetTracker.{h,cpp}`: experimental nearest-neighbour association and position-derived velocity.
+- `CollisionPredictor.{h,cpp}`: time-to-closest-approach (TCPA), closest point of approach (CPA), and configurable risk bands.
+- `HapticController.{h,cpp}`: converts a risk estimate into a four-direction haptic proposal. It does not drive hardware yet.
+- `mmWave_Radar.ino`: application coordinator and serial diagnostics.
+
+## Hardware and mounting
+
+Board: ESP32 Dev Module, Arduino-ESP32 core 3.x.
 
 | RD-03D V2 | ESP32 |
-| --- | --- |
+|---|---|
 | 5V | Stable 5V supply |
-| GND | GND |
+| GND | Common GND |
 | TX | GPIO16 (RX2) |
 | RX | GPIO17 (TX2) |
 
-The status LED uses **GPIO2** (if supported by your board). Aim the gold antenna side at the detection area and avoid obstructing it.
+Radar UART: 256000 baud. USB Serial Monitor: 115200 baud.
 
-## Controls
+For the neck-warmer prototype, mount the radar on a rigid front-facing panel. Mount a future IMU on the same rigid panel, close to the radar, so the relative orientation is fixed. Soft fabric movement and cable strain can create additional sensor motion; secure the module mechanically and calibrate its orientation.
 
-- `+` — increase proximity alert distance by 0.25 meters
-- `-` — decrease proximity alert distance by 0.25 meters
-- `h` — show available commands
-- The sketch **automatically captures the first 180 radar UART bytes after boot** and prints them as hexadecimal in Serial Monitor
-- `x` — capture another 180 raw radar UART bytes as hexadecimal (one time)
+## Collision prediction
 
-## Features
+For target relative position `r=(x,y)` and relative velocity `v=(vx,vy)`:
 
-- Parses three-target 30-byte RD-03D packets
-- Reports X/Y position and calculated planar distance
-- Estimates velocity between matched, sufficiently recent frames
-- Proximity alert with confirmation and hysteresis
-- UART byte rate, valid frame rate, bad frame count, and stale-data diagnostic
-- Missing data is reported as **unknown**, not a clear area
+`tCPA = -(r dot v) / (v dot v)`
 
-## Known issues / next work
+The predicted closest distance is `|r + v*tCPA|`. The prototype only assigns risk when the target is closing and its predicted closest distance falls within configured clearance thresholds and prediction horizon.
 
-- Sensor output is intermittent, especially when targets are still
-- Many rejected/partial frames appeared in test logs: capture raw UART hex and investigate format, parser timing, and physical UART conditions
-- Validate extremely high radar-reported radial speeds and positionless target readings before using them for decisions
-- Target association is experimental; it is not reliable when people cross paths
-- Wearer motion is not compensated; validate only with the radar stationary for now
-- The prototype **is not a collision-prevention or safety-certified device**
+The initial coordinate convention follows the existing sketch: +X is right, +Y is forward, and bearing is `atan2(X,Y)`. Confirm this physically before connecting motors.
 
-## References
+Risk values are geometric heuristics, not estimates of impact force or injury severity. Radar alone does not determine object mass, material, or damaging force.
 
-- [RD-03D Python parser](https://github.com/TimSchimansky/RD-03D-Radar)
-- [Cardputer radar tracker](https://github.com/EzP41NB0W/Cardputer-Adv-People-and-Various-Beast-Detector)
+## Important limitations
 
-## Raw UART diagnostic logger (115200 baud)
+1. **IMU compensation is not connected.** The predictor has an optional yaw-rate input, but the application passes it as invalid. Do not enable it until the IMU model, axis, sign, sample timing, and mounting calibration are confirmed.
+2. **Translation compensation is not implemented.** An IMU gyroscope can estimate rotation rate; accelerometer integration alone drifts and is not a robust walking-translation estimate. Stationary environmental returns or another motion reference may be needed.
+3. **Single forward radar cannot observe behind the wearer.** A rear motor can only be meaningfully used with rear sensor coverage or a validated broader field of view. A rear direction label is not proof of rear detection.
+4. **Target tracking is experimental.** Greedy nearest-neighbour association tolerates simple slot reordering but may swap identities when targets cross.
+5. **Radar radial-velocity sign and X/Y sign conventions need bench validation.** The radial velocity is logged but not used by the collision predictor.
+6. **No physical motor outputs are enabled.** The haptic controller only emits a preview command. Driver hardware, motor type, pin mapping, power supply, and safe pulse limits must be specified before GPIO activation.
+7. **Stale radar means UNKNOWN**, never “clear.”
 
-For communication debugging, use **[diagnostics/RD03D_Raw_UART_Logger/RD03D_Raw_UART_Logger.ino](diagnostics/RD03D_Raw_UART_Logger/RD03D_Raw_UART_Logger.ino)** instead of the main sketch.
+## Build and upload
 
-This diagnostic uses **115200 baud for Serial Monitor** (same as the main sketch), while the sensor UART remains **256000 baud**. It reports live `HEALTH` counts and `LONG_GAP_MS` events, and captures bounded, consecutive windows of **2048 raw UART bytes** for inspection. Unlike the earlier full-speed version, it **does not** print every UART byte continuously: at 115200 baud, continuous hexadecimal output could overflow the serial connection.
+Open `mmWave_Radar/mmWave_Radar.ino` in Arduino IDE. Keep all the `.h` and `.cpp` files in the same sketch folder. Select the ESP32 Dev Module, compile, and upload. Open Serial Monitor at 115200 baud.
 
-1. Open and upload the diagnostic sketch using your normal ESP32 board and wiring.
-2. Open Serial Monitor at **115200 baud** and reset the ESP32 if necessary to see the startup banner.
-3. The first **2048 bytes after boot** are captured automatically. When the full `BEGIN RAW UART CAPTURE ... END RAW UART CAPTURE` block prints, save it.
-4. Type `x` and click Send for another sample while someone moves in front of the sensor; wait for the capture block to finish.
-5. Record `HEALTH` output for about one minute too, and send it for analysis. Re-upload the main sketch to return to normal tracking.
+The serial output reports target positions, estimated velocities, range, TCPA, CPA distance, closing speed, risk, direction, and a haptic preview. Prediction remains unavailable until a target is matched across sufficiently separated frames.
 
-The recorded data is the RD-03D's processed UART bytes, **not** raw radar RF/IQ samples. Timestamps indicate when the ESP32 reads bytes, not precisely when they arrived at the GPIO.
+## Host-side tests
+
+The tests require a C++ compiler and do not require ESP32 hardware:
+
+```sh
+g++ -std=c++11 -Wall -Wextra -pedantic \
+  -I mmWave_Radar \
+  tests/test_collision_predictor.cpp \
+  mmWave_Radar/CollisionPredictor.cpp \
+  mmWave_Radar/TargetTracker.cpp \
+  -o test_collision_predictor
+./test_collision_predictor
+```
+
+## Diagnostics
+
+The separate raw UART logger remains under `diagnostics/RD03D_Raw_UART_Logger/`. It captures processed RD-03D UART packets, not raw RF/IQ radar samples.
