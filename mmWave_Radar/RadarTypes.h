@@ -28,7 +28,7 @@ struct TrackedTarget {
 enum class CollisionRisk : uint8_t {
   NONE = 0,
   MODERATE,
-  HIGH,
+  HIGH_RISK,
   CRITICAL
 };
 
@@ -55,7 +55,7 @@ struct CollisionEstimate {
 inline const char *collisionRiskName(CollisionRisk risk) {
   switch (risk) {
     case CollisionRisk::MODERATE: return "MODERATE";
-    case CollisionRisk::HIGH: return "HIGH";
+    case CollisionRisk::HIGH_RISK: return "HIGH";
     case CollisionRisk::CRITICAL: return "CRITICAL";
     default: return "NONE";
   }
