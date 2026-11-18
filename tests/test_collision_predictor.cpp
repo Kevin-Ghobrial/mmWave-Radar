@@ -27,8 +27,8 @@ int main() {
   assert(left.valid && left.direction==ThreatDirection::LEFT);
 
   // For +X right/+Y forward and positive clockwise yaw, a stationary
-  // target at (0,2) appears to move +1 m/s in X at 0.5 rad/s.
-  auto yaw=p.evaluate(target(0,2,1,0),0.5f,true);
+  // target at (0,2) appears to move -1 m/s in X at 0.5 rad/s.
+  auto yaw=p.evaluate(target(0,2,-1,0),0.5f,true);
   assert(!yaw.valid && yaw.motionCompensated);
 
   TargetTracker tracker;
