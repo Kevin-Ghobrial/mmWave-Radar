@@ -29,11 +29,11 @@ CollisionEstimate CollisionPredictor::evaluate(const TrackedTarget &target,
   // Local-frame coordinates: +X right, +Y forward. Positive yaw rate is
   // defined here as clockwise when viewed from above (a right turn).
   // For a stationary world target, apparent local velocity is
-  // (omega*y, -omega*x); add the inverse frame-rotation term to remove it.
+  // (-omega*y, +omega*x). Add the inverse frame-rotation term to remove it.
   // Calibrate IMU sign/axis before enabling yawRateValid in the application.
   if (yawRateValid) {
-    vx -= yawRateRadS * y;
-    vy += yawRateRadS * x;
+    vx += yawRateRadS * y;
+    vy -= yawRateRadS * x;
   }
 
   const float speedSq = vx * vx + vy * vy;
