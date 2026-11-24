@@ -1,0 +1,3 @@
+timestamp_s,target_id,x_m,y_m,radial_velocity_mps,estimated_vx_mps,estimated_vy_mps,tcpa_s,cpa_m,risk,direction,data_source
+0,1,0,5,-1.5,NaN,NaN,NaN,NaN,0,1,recorded_uart_target
+0.1,1,0,4.85,-1.5,0,-1.5,3.23333333333333,NaN,0,1,recorded_uart_target

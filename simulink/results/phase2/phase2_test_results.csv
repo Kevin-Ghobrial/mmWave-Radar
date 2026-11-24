@@ -1,0 +1,14 @@
+name,passed,message,durationS
+Phase 1 results preserved,1,PASS,0.0839454166666667
+Kalman tracking improves velocity,1,PASS,0.511427291666667
+optimized pass-by suppression,1,PASS,0.21695525
+fast collision timely warning,1,PASS,0.265370791666667
+stationary obstacle still warns,1,PASS,0.138668125
+receding target remains quiet,1,PASS,0.039391625
+stale data remains unknown,1,PASS,0.02714925
+four directions remain correct,1,PASS,0.22742475
+persistent threat is not retriggered,1,PASS,0.386056666666667
+aggregate false warnings below objective,1,PASS,1.752451625
+collision timing objective retained,1,PASS,0.0504375416666667
+variant outputs numerically valid,1,PASS,0.176596333333333
+all Simulink variants execute,1,PASS,0.663794416666667

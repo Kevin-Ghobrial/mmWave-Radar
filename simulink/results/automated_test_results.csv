@@ -1,0 +1,12 @@
+name,passed,message,durationS
+approaching target warns,1,PASS,0.137406791666667
+passing target does not warn,1,PASS,0.0488003333333333
+receding target does not warn,1,PASS,0.019772875
+wearer approaching obstacle warns,1,PASS,0.0228892083333333
+missing frames remain unknown,1,PASS,0.0169314166666667
+front left right rear selection,1,PASS,0.0577189166666667
+four motors independently controlled,1,PASS,0.0623766666666667
+low update rate delays confirmation,1,PASS,0.05672525
+noise and misses appear in metrics,1,PASS,0.0861225416666667
+outputs remain numerically valid,1,PASS,0.120946041666667
+saved Simulink model executes,1,PASS,0.350608166666667

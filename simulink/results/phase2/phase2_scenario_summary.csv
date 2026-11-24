@@ -1,0 +1,97 @@
+variant,scenarioId,scenarioName,isCollision,trialCount,falseWarningsPerMinute,timelyWarningRate,meanWarningLeadTimeS,trackingRmseM
+A,accelerating_approach,Target accelerates toward wearer,1,8,0,1,1.875,0.213376979286964
+A,approach_left,Target approaching from left,1,8,0,1,3.3175,0.0877089008281852
+A,approach_rear,Target approaching from behind with rear coverage,1,8,0,1,3.2925,0.0892896675330358
+A,approach_right,Target approaching from right,1,8,0,1,3.3475,0.0881160850499274
+A,approach_turn_away,Brief approach followed by turn away,0,8,146.785714285714,NaN,NaN,0.119980107426471
+A,close_pass_margin,Close pass at 0.95 m without collision,0,8,230.357142857143,NaN,NaN,0.0958673439564498
+A,clutter_only,No in-range target with elevated clutter,0,8,0,NaN,NaN,NaN
+A,cross_front,Person crossing in front,0,8,28.75,NaN,NaN,0.111456970811718
+A,crossing_targets,Two targets crossing and challenging association,0,8,0,NaN,NaN,0.0887768539772981
+A,cyclist_fast,Fast cyclist approaching wearer,1,8,0,1,1.67,0.263919467960525
+A,dropout_collision,Head-on collision with severe intermittent frames,1,8,0,1,2.585,0.980017232067308
+A,fov_edge_pass,Target enters and leaves FOV without collision,0,8,6.66666666666667,NaN,NaN,0.123918772334129
+A,fov_entry_collision,Side target enters FOV on collision trajectory,1,8,0,1,2.9875,0.124036120532331
+A,high_closing_speed,High closing speed requiring early warning,1,8,0,1,1.2775,0.335538182497195
+A,lateral_wearer_pass,Wearer moves laterally past stationary obstacle,0,8,0,NaN,NaN,0.0923271230100597
+A,multiple_targets,Multiple simultaneous approaching targets,1,8,0,1,3.0725,0.0925998450565598
+A,noisy_intermittent,Noisy measurements and intermittent detections,1,8,0,1,3.35,1.23760555041138
+A,rotate_translate,Wearer translates and rotates near stationary target,0,8,50.3571428571428,NaN,NaN,0.0932939173215581
+A,run_toward,Person running toward wearer,1,8,0,1,2.615,0.160798957131517
+A,target_maneuver,Target stops then changes direction,0,8,135,NaN,NaN,0.101400257416242
+A,walk_past,Person walking past outside corridor,0,8,113.571428571429,NaN,NaN,0.0969296521305062
+A,walk_toward,Person walking directly toward stationary wearer,1,8,0,1,3.0125,0.0933621901031668
+A,wearer_rotates,Wearer rotates while target remains stationary,0,8,0,NaN,NaN,0.109034438165367
+A,wearer_to_obstacle,Wearer walks toward stationary obstacle,1,8,0,1,3.36,0.0926486516149324
+B,accelerating_approach,Target accelerates toward wearer,1,8,0,0.875,1.64,0.215081913268203
+B,approach_left,Target approaching from left,1,8,0,1,2.42,0.0628173417768027
+B,approach_rear,Target approaching from behind with rear coverage,1,8,0,1,2.4175,0.0657818978178153
+B,approach_right,Target approaching from right,1,8,0,1,2.425,0.0682659656602024
+B,approach_turn_away,Brief approach followed by turn away,0,8,16.0714285714286,NaN,NaN,0.167922835080065
+B,close_pass_margin,Close pass at 0.95 m without collision,0,8,20.3571428571429,NaN,NaN,0.0727006117156492
+B,clutter_only,No in-range target with elevated clutter,0,8,0,NaN,NaN,NaN
+B,cross_front,Person crossing in front,0,8,0,NaN,NaN,0.108665783435613
+B,crossing_targets,Two targets crossing and challenging association,0,8,0,NaN,NaN,0.077539746649494
+B,cyclist_fast,Fast cyclist approaching wearer,1,8,0,0.75,1.4325,0.243361164090206
+B,dropout_collision,Head-on collision with severe intermittent frames,1,8,0,0.75,1.475,0.207992823386181
+B,fov_edge_pass,Target enters and leaves FOV without collision,0,8,0,NaN,NaN,0.10913270296876
+B,fov_entry_collision,Side target enters FOV on collision trajectory,1,8,0,1,2.4175,0.107137500845551
+B,high_closing_speed,High closing speed requiring early warning,1,8,0,0.875,1.18,0.325226868322967
+B,lateral_wearer_pass,Wearer moves laterally past stationary obstacle,0,8,0,NaN,NaN,0.0733894300027509
+B,multiple_targets,Multiple simultaneous approaching targets,1,8,0,1,2.2875,0.0743362280303762
+B,noisy_intermittent,Noisy measurements and intermittent detections,1,8,0,1,1.8175,0.229016513796091
+B,rotate_translate,Wearer translates and rotates near stationary target,0,8,0,NaN,NaN,0.242707939890721
+B,run_toward,Person running toward wearer,1,8,0,1,2.36,0.147603047922681
+B,target_maneuver,Target stops then changes direction,0,8,22.5,NaN,NaN,0.073241452998462
+B,walk_past,Person walking past outside corridor,0,8,0,NaN,NaN,0.0662311644323295
+B,walk_toward,Person walking directly toward stationary wearer,1,8,0,1,2.3225,0.0776804241481523
+B,wearer_rotates,Wearer rotates while target remains stationary,0,8,0,NaN,NaN,0.33035677819561
+B,wearer_to_obstacle,Wearer walks toward stationary obstacle,1,8,0,1,2.4525,0.0646439151179787
+C,accelerating_approach,Target accelerates toward wearer,1,8,0,1,1.66,0.215081913268203
+C,approach_left,Target approaching from left,1,8,0,1,2.3875,0.0628173417768027
+C,approach_rear,Target approaching from behind with rear coverage,1,8,0,1,2.395,0.0657818978178153
+C,approach_right,Target approaching from right,1,8,0,1,2.4475,0.0682659656602024
+C,approach_turn_away,Brief approach followed by turn away,0,8,11.7857142857143,NaN,NaN,0.167922835080065
+C,close_pass_margin,Close pass at 0.95 m without collision,0,8,30,NaN,NaN,0.0727006117156492
+C,clutter_only,No in-range target with elevated clutter,0,8,0,NaN,NaN,NaN
+C,cross_front,Person crossing in front,0,8,11.25,NaN,NaN,0.108665783435613
+C,crossing_targets,Two targets crossing and challenging association,0,8,0,NaN,NaN,0.077539746649494
+C,cyclist_fast,Fast cyclist approaching wearer,1,8,0,1,1.6475,0.243361164090206
+C,dropout_collision,Head-on collision with severe intermittent frames,1,8,0,0.75,2.0675,0.207992823386181
+C,fov_edge_pass,Target enters and leaves FOV without collision,0,8,0,NaN,NaN,0.10913270296876
+C,fov_entry_collision,Side target enters FOV on collision trajectory,1,8,0,1,2.61,0.107137500845551
+C,high_closing_speed,High closing speed requiring early warning,1,8,0,1,1.22,0.325226868322967
+C,lateral_wearer_pass,Wearer moves laterally past stationary obstacle,0,8,0,NaN,NaN,0.0733894300027509
+C,multiple_targets,Multiple simultaneous approaching targets,1,8,0,1,2.4425,0.0743362280303762
+C,noisy_intermittent,Noisy measurements and intermittent detections,1,8,0,1,2.5225,0.229016513796091
+C,rotate_translate,Wearer translates and rotates near stationary target,0,8,0,NaN,NaN,0.242707939890721
+C,run_toward,Person running toward wearer,1,8,0,1,2.4975,0.147603047922681
+C,target_maneuver,Target stops then changes direction,0,8,9.64285714285714,NaN,NaN,0.073241452998462
+C,walk_past,Person walking past outside corridor,0,8,1.07142857142857,NaN,NaN,0.0662311644323295
+C,walk_toward,Person walking directly toward stationary wearer,1,8,0,1,2.405,0.0776804241481523
+C,wearer_rotates,Wearer rotates while target remains stationary,0,8,0,NaN,NaN,0.33035677819561
+C,wearer_to_obstacle,Wearer walks toward stationary obstacle,1,8,0,1,2.4225,0.0646439151179787
+D,accelerating_approach,Target accelerates toward wearer,1,8,0,1,1.64,0.215081913268203
+D,approach_left,Target approaching from left,1,8,0,1,2.33,0.0628173417768027
+D,approach_rear,Target approaching from behind with rear coverage,1,8,0,1,2.375,0.0657818978178153
+D,approach_right,Target approaching from right,1,8,0,1,2.395,0.0682659656602024
+D,approach_turn_away,Brief approach followed by turn away,0,8,8.57142857142857,NaN,NaN,0.167922835080065
+D,close_pass_margin,Close pass at 0.95 m without collision,0,8,7.5,NaN,NaN,0.0727006117156492
+D,clutter_only,No in-range target with elevated clutter,0,8,0,NaN,NaN,NaN
+D,cross_front,Person crossing in front,0,8,8.75,NaN,NaN,0.108665783435613
+D,crossing_targets,Two targets crossing and challenging association,0,8,0,NaN,NaN,0.077539746649494
+D,cyclist_fast,Fast cyclist approaching wearer,1,8,0,1,1.6275,0.243361164090206
+D,dropout_collision,Head-on collision with severe intermittent frames,1,8,0,0.75,1.975,0.207992823386181
+D,fov_edge_pass,Target enters and leaves FOV without collision,0,8,0,NaN,NaN,0.10913270296876
+D,fov_entry_collision,Side target enters FOV on collision trajectory,1,8,0,1,2.585,0.107137500845551
+D,high_closing_speed,High closing speed requiring early warning,1,8,0,1,1.2,0.325226868322967
+D,lateral_wearer_pass,Wearer moves laterally past stationary obstacle,0,8,0,NaN,NaN,0.0733894300027509
+D,multiple_targets,Multiple simultaneous approaching targets,1,8,0,1,2.4175,0.0743362280303762
+D,noisy_intermittent,Noisy measurements and intermittent detections,1,8,0,1,2.4025,0.229016513796091
+D,rotate_translate,Wearer translates and rotates near stationary target,0,8,0,NaN,NaN,0.242707939890721
+D,run_toward,Person running toward wearer,1,8,0,1,2.455,0.147603047922681
+D,target_maneuver,Target stops then changes direction,0,8,8.57142857142857,NaN,NaN,0.073241452998462
+D,walk_past,Person walking past outside corridor,0,8,0,NaN,NaN,0.0662311644323295
+D,walk_toward,Person walking directly toward stationary wearer,1,8,0,1,2.38,0.0776804241481523
+D,wearer_rotates,Wearer rotates while target remains stationary,0,8,0,NaN,NaN,0.33035677819561
+D,wearer_to_obstacle,Wearer walks toward stationary obstacle,1,8,0,1,2.3825,0.0646439151179787
