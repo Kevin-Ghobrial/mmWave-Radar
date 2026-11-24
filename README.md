@@ -55,6 +55,18 @@ The initial coordinate convention follows the existing sketch: +X is right, +Y i
 
 Risk values are geometric heuristics, not estimates of impact force or injury severity. Radar alone does not determine object mass, material, or damaging force.
 
+## MATLAB/Simulink research: radar specifications and algorithm improvements
+
+**Two completed local simulation phases** explore what radar capabilities Spidey Sense needs and how to warn on *collision trajectories*, not merely nearby or fast-moving objects. The complete interpretation, assumptions and results are in [the Phase 1–2 research summary](docs/Simulink_Research_Phase1_Phase2.md).
+
+- **Phase 1 — radar requirements:** 1,623 simulated trials, 11/11 tests passed. The tested **12 m / 150° / 50 Hz** candidate met the >=1 s warning-lead objective in 72/72 collision trials (mean **2.88 s**), but produced **73.3 false haptic warnings/min** on that phase's non-collision scenarios.
+- **Phase 2 — improved algorithm:** 1,368 further experiments across 24 scenarios; 13/13 automated tests passed. Against an *equivalent Phase 2 baseline*, false haptic warnings dropped **64.68 → 3.04 per minute (95.3% reduction)**, while timely collision warnings went **100% → 98.08%**, with **0 missed** modeled collisions and mean warning lead **2.75 → 2.17 s**.
+- **What changed:** a four-state constant-velocity **Kalman filter**, innovation-gated track association, Doppler-assisted velocity updates, four-hit track confirmation, covariance/confidence checks, uncertain CPA predictions, trajectory consistency, threat hysteresis, and cooldown/duplicate-alert suppression.
+- **Core decision:** verify an approaching, confidently tracked target has a predicted closest approach inside the user's collision corridor soon enough to matter; then vibrate the appropriate **front/right/rear/left** motor only if that direction is actually observed. A passing target should not warn simply because it is nearby.
+- **Remaining issue:** 3.04 simulated false warnings/min is still excessive; severe dropouts caused two late alerts (0.66 s and 0.70 s lead). Simulation-derived specifications are research targets, **not measured RD-03D performance**.
+
+**Implementation status:** These optimization results are from local MATLAB/Simulink work and **are not yet implemented in the ESP32 firmware**. The full `.slx` model, experiments, generated figures and CSV/MAT datasets remain on the development Mac pending a separate Git upload. Research hardware is not a certified safety device.
+
 ## Important limitations
 
 1. **IMU compensation is not connected.** The predictor has an optional yaw-rate input, but the application passes it as invalid. Do not enable it until the IMU model, axis, sign, sample timing, and mounting calibration are confirmed.
