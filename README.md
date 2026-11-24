@@ -9,12 +9,28 @@ Arduino ESP32 project using the Ai-Thinker RD-03D V2. The current development st
 - `RadarProtocol.{h,cpp}`: RD-03D UART framing and three-target decoding.
 - `TargetTracker.{h,cpp}`: experimental nearest-neighbour association and position-derived velocity.
 - `CollisionPredictor.{h,cpp}`: time-to-closest-approach (TCPA), closest point of approach (CPA), and configurable risk bands.
-- `HapticController.{h,cpp}`: converts a risk estimate into a four-direction haptic proposal. It does not drive hardware yet.
-- `mmWave_Radar.ino`: application coordinator and serial diagnostics.
+- `HapticController.{h,cpp}`: converts a risk estimate into a directional haptic proposal.
+- `mmWave_Radar.ino`: coordinates radar parsing, tracking, collision prediction, and the first physical haptic output. The front DRV2605L on TCA9548A channel 0 is activated once per front-threat event; it rearms after 1 second without a front threat.
 
 ## Hardware and mounting
 
 Board: ESP32 Dev Module, Arduino-ESP32 core 3.x.
+
+### Front haptic motor (first integrated channel)
+
+Install the **Adafruit DRV2605 Library** in Arduino IDE. The first motor is connected to one Adafruit DRV2605L breakout (#2305) through TCA9548A channel 0. The TCA9548A default address is `0x70`; the DRV2605L address is `0x5A` on each downstream channel.
+
+| ESP32 | TCA9548A / haptic wiring |
+|---|---|
+| 3V3 | TCA9548A VIN and DRV2605L VIN (for this single-motor bench test) |
+| GND | TCA9548A GND and DRV2605L GND (common ground) |
+| GPIO21 | TCA9548A SDA |
+| GPIO22 | TCA9548A SCL |
+| TCA9548A SD0 | Front DRV2605L SDA |
+| TCA9548A SC0 | Front DRV2605L SCL |
+
+Connect the motor to the DRV2605L motor output pads, not to the ESP32 or multiplexer. Do not assume the ESP32 3.3V regulator can power four motors plus all breakouts; size a suitable regulated supply before adding the remaining three motor channels. Keep all grounds common.
+
 
 | RD-03D V2 | ESP32 |
 |---|---|
@@ -58,14 +74,15 @@ Risk values are geometric heuristics, not estimates of impact force or injury se
 3. **Single forward radar cannot observe behind the wearer.** A rear motor can only be meaningfully used with rear sensor coverage or a validated broader field of view. A rear direction label is not proof of rear detection.
 4. **Target tracking is experimental.** Greedy nearest-neighbour association tolerates simple slot reordering but may swap identities when targets cross.
 5. **Radar radial-velocity sign and X/Y sign conventions need bench validation.** The radial velocity is logged but not used by the collision predictor.
-6. **No physical motor outputs are enabled.** The haptic controller only emits a preview command. Driver hardware, motor type, pin mapping, power supply, and safe pulse limits must be specified before GPIO activation.
-7. **Stale radar means UNKNOWN**, never “clear.”
+6. **Only the front motor is physically enabled.** The other three haptic controllers/motors are not integrated yet. The front motor fires once when a front-facing risk estimate becomes active and rearms after 1 second without a front threat.
+7. **IMU compensation remains disabled.** The MPU-6050 is not yet read by this sketch.
+8. **Stale radar means UNKNOWN**, never “clear.”
 
 ## Build and upload
 
 Open `mmWave_Radar/mmWave_Radar.ino` in Arduino IDE. Keep all the `.h` and `.cpp` files in the same sketch folder. Select the ESP32 Dev Module, compile, and upload. Open Serial Monitor at 115200 baud.
 
-The serial output reports target positions, estimated velocities, range, TCPA, CPA distance, closing speed, risk, direction, and a haptic preview. Prediction remains unavailable until a target is matched across sufficiently separated frames.
+The serial output reports target positions, estimated velocities, range, TCPA, CPA distance, closing speed, risk, direction, haptic readiness, and motor trigger/stop events. Prediction remains unavailable until a target is matched across sufficiently separated frames. The motor output uses a non-blocking pulse timer so the radar UART parser can continue running while the motor vibrates.
 
 ## Host-side tests
 

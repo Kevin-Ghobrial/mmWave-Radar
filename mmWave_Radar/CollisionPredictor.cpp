@@ -62,7 +62,7 @@ CollisionEstimate CollisionPredictor::evaluate(const TrackedTarget &target,
     result.risk = CollisionRisk::CRITICAL;
   } else if (result.closestApproachM <= config_.bodyClearanceM &&
              tcpa <= config_.highRiskTtcS) {
-    result.risk = CollisionRisk::HIGH;
+    result.risk = CollisionRisk::HIGH_RISK;
   } else if (result.closestApproachM <= config_.warningClearanceM) {
     result.risk = CollisionRisk::MODERATE;
   }

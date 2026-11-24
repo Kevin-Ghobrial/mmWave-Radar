@@ -21,7 +21,7 @@ HapticCommand HapticController::makePreview(
       command.pulseOnMs = 90;
       command.pulseOffMs = 350;
       break;
-    case CollisionRisk::HIGH:
+    case CollisionRisk::HIGH_RISK:
       command.intensity = 165;
       command.pulseOnMs = 160;
       command.pulseOffMs = 180;
