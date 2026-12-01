@@ -1,4 +1,4 @@
-# mmWave Radar — Neck-Warmer Collision-Awareness Prototype
+# mmWave Radar — Collision-Awareness Prototype
 
 Arduino ESP32 project using the Ai-Thinker RD-03D V2. The current development stage separates radar packet decoding, target tracking, collision prediction, and haptic decision proposals.
 
